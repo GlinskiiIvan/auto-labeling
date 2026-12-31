@@ -1,0 +1,8 @@
+.venv/
+third_party/
+.scratch/
+outputs/
+__pycache__/
+*.py[cod]
+*.pt
+.DS_Store

@@ -1,0 +1,36 @@
+# Auto-labeling demo configuration.
+# Relative paths are resolved against this file's directory.
+
+input_dir: inputs
+output_dir: outputs
+
+# Each entry can be a plain string (label = text) or a mapping:
+#   - label: person     # used in filenames and metadata
+#     text: "a person"  # phrase sent to SAM 3
+# Use short English noun phrases: they work best with SAM 3.
+prompts:
+  - label: person
+    text: person
+  - label: car
+    text: car
+
+confidence_threshold: 0.5
+
+# auto = CUDA when available, otherwise CPU. CPU inference is slow.
+device: auto
+
+# Optional local checkpoint. Leave null to download facebook/sam3 from HF.
+checkpoint_path: null
+
+save_instance_masks: true
+mask_alpha: 0.45
+draw_boxes: true
+
+# recursive: also scan subdirectories (filenames get a path-based prefix)
+recursive: false
+
+# skip images whose metadata and output files already match this config
+skip_existing: false
+
+# torch CPU thread count; null = PyTorch default
+cpu_threads: null

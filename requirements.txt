@@ -1,0 +1,23 @@
+# Installed in addition to PyTorch by scripts/setup_env.sh.
+# SAM 3 itself is installed editable from third_party/sam3.
+
+setuptools<81          # SAM 3 still imports pkg_resources
+numpy>=1.26
+Pillow>=10
+PyYAML>=6
+
+timm>=1.0.17
+einops
+ftfy==6.1.1
+regex
+iopath>=0.1.10
+typing_extensions
+huggingface_hub
+pycocotools
+psutil
+tqdm
+
+# SAM 3 imports triton unconditionally (EDT for tracking); the image path and
+# CPU inference do not execute its kernels. PyPI provides an abi3 wheel that
+# works on Python 3.14.
+triton
